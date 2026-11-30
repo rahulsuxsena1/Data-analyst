@@ -1,0 +1,18 @@
+variable,meaning,iv,strength
+fico,Credit score,0.1472,medium
+annual_inc,Annual income,0.0948,weak
+mort_acc,Mortgage accounts,0.043,weak
+loan_to_income,Loan amount relative to income,0.0419,weak
+dti,Existing debt payments relative to income,0.0383,weak
+revol_util,Share of card limits already used,0.036,weak
+inq_last_6mths,Recent credit applications (last 6 months),0.0325,weak
+home_ownership,Home ownership,0.0318,weak
+purpose,Purpose of the loan,0.0304,weak
+credit_history_months,Length of credit history,0.0178,not useful
+total_acc,Total credit accounts,0.0118,not useful
+loan_amnt,Loan amount,0.0068,not useful
+emp_years,Time in current job,0.0021,not useful
+verification_status,Income verification,0.0016,not useful
+pub_rec,Public records (e.g. bankruptcies),0.0005,not useful
+open_acc,Number of open credit accounts,0.0005,not useful
+delinq_2yrs,Missed payments in the last 2 years,0.0004,not useful

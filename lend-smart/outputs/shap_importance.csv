@@ -1,0 +1,20 @@
+feature,meaning,mean_abs_shap,share_pct
+fico,Credit score,0.289,17.7119
+annual_inc,Annual income,0.1883,11.541
+inq_last_6mths,Recent credit applications,0.1412,8.6569
+loan_to_income,Loan / income,0.1196,7.3307
+open_acc,Open accounts,0.1101,6.7487
+purpose,Purpose,0.104,6.3746
+dti,Debt-to-income,0.0978,5.9929
+revol_util,Card utilisation,0.0938,5.7517
+revol_bal,Card balance,0.0816,5.0006
+home_ownership,Home ownership,0.0671,4.1101
+total_acc,Total accounts,0.0643,3.9395
+loan_amnt,Loan amount,0.0614,3.7617
+emp_years,Years in job,0.0584,3.5774
+credit_history_months,Credit history length,0.0478,2.9309
+mort_acc,Mortgage accounts,0.0464,2.8433
+verification_status,Income verified,0.0264,1.6199
+pub_rec,Public records,0.018,1.1012
+delinq_2yrs,Missed payments (2y),0.0109,0.6666
+pub_rec_bankruptcies,Bankruptcies,0.0056,0.3403

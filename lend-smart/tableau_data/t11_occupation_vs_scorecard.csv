@@ -1,0 +1,24 @@
+occupation,loans,actual_default,predicted_default,actual_minus_predicted_pts,group_name
+MISSING,29596,0.2095,0.1581,5.1454,No job title given
+TRN,13524,0.1946,0.1489,4.5704,"Transportation & logistics (drivers, warehouse, receivers, haulers)"
+OWN,9076,0.1667,0.1269,3.9843,Business owner / self-employed
+FOOD,6420,0.2109,0.1736,3.729,"Food service & hospitality (servers, cooks, chefs, bartenders, housekeeping, casino)"
+PRD,9238,0.1759,0.1474,2.8523,"Production & manufacturing (operators, inspectors, quality control)"
+TRD,11762,0.1616,0.139,2.2628,"Skilled trades, construction & maintenance (electricians, welders, painters, custodians, laborers)"
+HCS,5146,0.2029,0.1838,1.9087,"Healthcare support (CNAs, medical assistants, aides, dialysis/lab techs in clinics)"
+SAL,18761,0.1587,0.1397,1.9021,"Sales, retail & marketing (incl. cashiers, account managers, territory managers)"
+UNC,86455,0.1512,0.1403,1.0873,"Unclear: too vague to tell, or an employer name rather than a job"
+CS,3055,0.1794,0.1696,0.9773,Customer service
+MGT,108839,0.1284,0.1199,0.8424,"Management & executive (managers, directors, supervisors, team leads, VPs, CEOs)"
+HCP,23112,0.1276,0.1204,0.7108,"Healthcare practitioners (nurses, physicians, pharmacists, therapists, technologists)"
+MIL,8445,0.1291,0.1279,0.1212,"Military, police & security"
+SOC,3765,0.1466,0.1475,-0.0846,"Personal care & social services (social workers, counselors, care managers, cosmetology, massage)"
+ENG,10274,0.1053,0.1088,-0.3497,Engineering & science
+ADM,27840,0.149,0.1528,-0.3776,"Office & administrative support (assistants, clerks, receptionists, billing, processors)"
+FIN,16758,0.1229,0.1344,-1.1547,"Finance, accounting, banking & insurance"
+BUS,15985,0.1094,0.1214,-1.1949,"Business & operations professionals (analysts, consultants, HR, recruiters, trainers, compliance)"
+EDU,17045,0.1183,0.1321,-1.3807,"Education (teachers, instructors, professors)"
+LEG,5576,0.1035,0.1178,-1.4317,"Legal (attorneys, paralegals)"
+IT,11391,0.0882,0.1068,-1.8546,IT & software
+ART,3132,0.1044,0.1261,-2.1717,"Arts, media & communications"
+GOV,162,0.0802,0.1154,-3.5147,"Government & public administration (city, county, state, federal employees)"

@@ -1,0 +1,4 @@
+cost_rate,cutoff,approval_rate,loans,default_rate,funded_musd,net_profit_musd,net_return_pct,net_profit_per_loan,approve_all_net_profit_musd
+0.03,560,0.9096,257218,0.1364,3362.0686,127.2225,3.7841,494.6095,128.4494
+0.05,570,0.7463,211048,0.1189,2856.0732,58.6945,2.0551,278.1098,56.0367
+0.07,580,0.5199,147033,0.0975,2097.2762,5.4609,0.2604,37.1405,-16.376

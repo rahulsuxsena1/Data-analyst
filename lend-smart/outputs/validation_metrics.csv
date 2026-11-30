@@ -1,0 +1,5 @@
+period,loans,default_rate,scorecard_auc,scorecard_gini,scorecard_ks,lc_subgrade_gini,lc_subgrade_ks
+train 2010-2013,167149,0.1243,0.6557,0.3114,0.2235,0.2786,0.2054
+validation 2014,162570,0.1373,0.647,0.294,0.2113,0.3191,0.2365
+test 2015,282787,0.1488,0.6484,0.2968,0.2111,0.3573,0.2619
+crisis 2007-2009 (never seen),8273,0.1664,0.6522,0.3044,0.2259,0.2792,0.1936

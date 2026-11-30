@@ -1,0 +1,128 @@
+{
+ "cutoff_score": 570,
+ "cost_rate": 0.05,
+ "stress_multiplier": 1.465930408208725,
+ "max_total_dti": 40.0,
+ "max_loan": 40000,
+ "term_months": 36,
+ "lgd": 0.8880906496645333,
+ "ead_share": 0.5707998422669557,
+ "bands": [
+  {
+   "min_score": 0,
+   "max_score": 550,
+   "pd": 0.2916194790486976,
+   "stressed_pd": 0.427493861963473,
+   "avg_rate": 17.1331993204983,
+   "approve": false
+  },
+  {
+   "min_score": 550,
+   "max_score": 560,
+   "pd": 0.24503311258278146,
+   "stressed_pd": 0.3592014907531313,
+   "avg_rate": 15.722503010234798,
+   "approve": false
+  },
+  {
+   "min_score": 560,
+   "max_score": 570,
+   "pd": 0.1944716242661448,
+   "stressed_pd": 0.2850818675454834,
+   "avg_rate": 14.484826670394186,
+   "approve": false
+  },
+  {
+   "min_score": 570,
+   "max_score": 580,
+   "pd": 0.1482804232804233,
+   "stressed_pd": 0.21736878142883345,
+   "avg_rate": 13.25537619047619,
+   "approve": true
+  },
+  {
+   "min_score": 580,
+   "max_score": 590,
+   "pd": 0.11196544276457883,
+   "stressed_pd": 0.16413354721714968,
+   "avg_rate": 11.95018430525558,
+   "approve": true
+  },
+  {
+   "min_score": 590,
+   "max_score": 600,
+   "pd": 0.08254386337567442,
+   "stressed_pd": 0.12100355933342763,
+   "avg_rate": 10.50401673817919,
+   "approve": true
+  },
+  {
+   "min_score": 600,
+   "max_score": 610,
+   "pd": 0.05878018829308228,
+   "stressed_pd": 0.08616766541906382,
+   "avg_rate": 9.102166189111747,
+   "approve": true
+  },
+  {
+   "min_score": 610,
+   "max_score": 620,
+   "pd": 0.038722341184867955,
+   "stressed_pd": 0.056764257419931005,
+   "avg_rate": 7.96961812990721,
+   "approve": true
+  },
+  {
+   "min_score": 620,
+   "max_score": 2000,
+   "pd": 0.028606582589972316,
+   "stressed_pd": 0.04193525929357472,
+   "avg_rate": 7.209615502922177,
+   "approve": true
+  }
+ ],
+ "limits": [
+  {
+   "min_score": 570,
+   "max_score": 580,
+   "breakeven_pd": 0.2358746507854456,
+   "max_loan_to_income": 0.4,
+   "avg_rate": 13.25537619047619
+  },
+  {
+   "min_score": 580,
+   "max_score": 590,
+   "breakeven_pd": 0.2115351370724833,
+   "max_loan_to_income": 0.5,
+   "avg_rate": 11.95018430525558
+  },
+  {
+   "min_score": 590,
+   "max_score": 600,
+   "breakeven_pd": 0.1826450354053775,
+   "max_loan_to_income": 0.5,
+   "avg_rate": 10.50401673817919
+  },
+  {
+   "min_score": 600,
+   "max_score": 610,
+   "breakeven_pd": 0.14023857172990256,
+   "max_loan_to_income": 0.5,
+   "avg_rate": 9.102166189111747
+  },
+  {
+   "min_score": 610,
+   "max_score": 620,
+   "breakeven_pd": 0.09999069348288024,
+   "max_loan_to_income": 0.5,
+   "avg_rate": 7.96961812990721
+  },
+  {
+   "min_score": 620,
+   "max_score": 2000,
+   "breakeven_pd": 0.0929995915884469,
+   "max_loan_to_income": 0.5,
+   "avg_rate": 7.209615502922177
+  }
+ ]
+}

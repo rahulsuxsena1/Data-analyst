@@ -1,0 +1,7 @@
+book,scenario,funded_musd,expected_default_rate,expected_loss_musd,expected_loss_pct,net_profit_musd,net_return_pct
+Approve all,Normal,3620.6357,0.1247,228.914,6.3225,148.2727,4.0952
+Approve all,2008-style recession,3620.6357,0.1828,335.572,9.2683,40.3402,1.1142
+Approve all,Severe (upper 95% multiplier),3620.6357,0.1956,358.9963,9.9153,16.6359,0.4595
+Scorecard policy (score >= 570),Normal,2856.0732,0.1007,145.7494,5.1031,125.3098,4.3875
+Scorecard policy (score >= 570),2008-style recession,2856.0732,0.1476,213.6584,7.4808,59.5046,2.0834
+Scorecard policy (score >= 570),Severe (upper 95% multiplier),2856.0732,0.1579,228.5727,8.003,45.0524,1.5774

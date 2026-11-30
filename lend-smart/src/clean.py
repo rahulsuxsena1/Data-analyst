@@ -149,6 +149,7 @@ def main():
     m[keep].to_parquet(out / "model_base.parquet", index=False)
     print(f"model base default rate: {m['is_bad'].astype(float).mean():.3%}")
 
+    (ROOT / "outputs").mkdir(exist_ok=True)
     pd.DataFrame(log.rows, columns=["step", "rows_before", "rows_after", "note"]).to_csv(
         ROOT / "outputs" / "cleaning_steps.csv", index=False)
     write_log(log, df, m)

@@ -1,0 +1,5 @@
+policy,approval_rate,loans,default_rate,funded_musd,net_profit_musd,net_return_pct,net_profit_per_loan,profit_vs_approve_all_musd
+Approve all (what Lending Club did),1.0,282787,0.1488,3620.6357,56.0367,1.5477,198.1586,0.0
+"Scorecard, recession-aware cutoff (score >= 570)",0.7463,211048,0.1189,2856.0732,58.6945,2.0551,278.1098,2.6578
+"Lending Club grade ranking, same approval rate",0.7463,211048,0.1121,2741.6771,57.0326,2.0802,270.235,0.9959
+"AI challenger (XGBoost), same approval rate",0.7463,211048,0.1152,2766.558,62.5404,2.2606,296.3324,6.5037

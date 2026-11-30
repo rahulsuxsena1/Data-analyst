@@ -1,0 +1,63 @@
+variable,meaning,band,loans,default_rate,woe,points
+fico,Credit score,"(670.0, 680.0]",25065,0.1599,-0.2934,57.3
+fico,Credit score,"(680.0, 690.0]",24880,0.1451,-0.1781,60.0
+fico,Credit score,"(690.0, 700.0]",22925,0.1304,-0.0545,63.0
+fico,Credit score,"(700.0, 710.0]",19071,0.112,0.1183,67.1
+fico,Credit score,"(710.0, 720.0]",14403,0.0968,0.2812,71.0
+fico,Credit score,"(720.0, 735.0]",14739,0.0862,0.4082,74.0
+fico,Credit score,"(735.0, 750.0]",8919,0.0732,0.5857,78.2
+fico,Credit score,"(750.0, 775.0]",8734,0.0575,0.8443,84.4
+fico,Credit score,"(775.0, max]",6262,0.0391,1.2472,94.0
+fico,Credit score,"(min, 670.0]",22151,0.1793,-0.431,54.0
+annual_inc,Annual income,"(100000.0, 150000.0]",18101,0.0781,0.5159,73.8
+annual_inc,Annual income,"(150000.0, max]",6297,0.081,0.4761,73.1
+annual_inc,Annual income,"(30000.0, 40000.0]",22690,0.1646,-0.3278,58.2
+annual_inc,Annual income,"(40000.0, 50000.0]",25799,0.1421,-0.1538,61.4
+annual_inc,Annual income,"(50000.0, 65000.0]",33222,0.1238,0.0048,64.3
+annual_inc,Annual income,"(65000.0, 80000.0]",24318,0.1058,0.1826,67.6
+annual_inc,Annual income,"(80000.0, 100000.0]",20713,0.0886,0.3781,71.3
+annual_inc,Annual income,"(min, 30000.0]",16009,0.1833,-0.4582,55.7
+mort_acc,Mortgage accounts,"(0.0, 1.0]",22277,0.1247,0.0193,64.4
+mort_acc,Mortgage accounts,"(1.0, 3.0]",29697,0.1058,0.2051,65.9
+mort_acc,Mortgage accounts,"(3.0, max]",24764,0.0958,0.3156,66.7
+mort_acc,Mortgage accounts,"(min, 0.0]",61129,0.1504,-0.1978,62.7
+loan_to_income,Loan amount relative to income,"(0.05, 0.1]",24846,0.105,0.1906,67.9
+loan_to_income,Loan amount relative to income,"(0.1, 0.15]",30970,0.1051,0.1893,67.8
+loan_to_income,Loan amount relative to income,"(0.15, 0.2]",31766,0.1171,0.0683,65.5
+loan_to_income,Loan amount relative to income,"(0.2, 0.25]",24372,0.1244,-0.0004,64.2
+loan_to_income,Loan amount relative to income,"(0.25, 0.3]",18433,0.1449,-0.177,60.9
+loan_to_income,Loan amount relative to income,"(0.3, 0.4]",21540,0.1652,-0.3319,58.0
+loan_to_income,Loan amount relative to income,"(0.4, max]",6314,0.1712,-0.3752,57.1
+loan_to_income,Loan amount relative to income,"(min, 0.05]",8908,0.096,0.2902,69.8
+dti,Existing debt payments relative to income,"(10.0, 15.0]",38144,0.1098,0.1407,66.2
+dti,Existing debt payments relative to income,"(15.0, 20.0]",37645,0.127,-0.0244,63.9
+dti,Existing debt payments relative to income,"(20.0, 25.0]",29883,0.1424,-0.1562,62.0
+dti,Existing debt payments relative to income,"(25.0, 30.0]",16243,0.1604,-0.2972,60.1
+dti,Existing debt payments relative to income,"(30.0, max]",6768,0.1689,-0.3588,59.2
+dti,Existing debt payments relative to income,"(5.0, 10.0]",27441,0.0999,0.2463,67.7
+dti,Existing debt payments relative to income,"(min, 5.0]",11025,0.0968,0.2811,68.2
+revol_util,Share of card limits already used,"(20.0, 40.0]",28285,0.1065,0.1751,65.4
+revol_util,Share of card limits already used,"(40.0, 60.0]",44623,0.1205,0.0356,64.5
+revol_util,Share of card limits already used,"(60.0, 75.0]",36888,0.1326,-0.0745,63.8
+revol_util,Share of card limits already used,"(75.0, 90.0]",30585,0.1434,-0.165,63.2
+revol_util,Share of card limits already used,"(90.0, max]",11760,0.161,-0.3014,62.3
+revol_util,Share of card limits already used,"(min, 20.0]",14885,0.0808,0.4796,67.4
+inq_last_6mths,Recent credit applications (last 6 months),"(0.0, 1.0]",46535,0.1304,-0.0543,62.5
+inq_last_6mths,Recent credit applications (last 6 months),"(1.0, 2.0]",21450,0.1506,-0.2221,56.9
+inq_last_6mths,Recent credit applications (last 6 months),"(2.0, 3.0]",9743,0.1675,-0.3489,52.8
+inq_last_6mths,Recent credit applications (last 6 months),"(3.0, max]",3216,0.1769,-0.4154,50.6
+inq_last_6mths,Recent credit applications (last 6 months),"(min, 0.0]",86205,0.1077,0.1625,69.6
+home_ownership,Home ownership,MORTGAGE,79067,0.1043,0.1985,65.9
+home_ownership,Home ownership,OTHER,78,0.2051,-0.6203,59.1
+home_ownership,Home ownership,OWN,14079,0.1316,-0.0655,63.7
+home_ownership,Home ownership,RENT,73925,0.1443,-0.1719,62.8
+purpose,Purpose of the loan,car,2412,0.0908,0.35,74.7
+purpose,Purpose of the loan,credit_card,38526,0.1055,0.1851,69.8
+purpose,Purpose of the loan,debt_consolidation,92607,0.1283,-0.0358,63.2
+purpose,Purpose of the loan,home_improvement,9450,0.1091,0.1476,68.7
+purpose,Purpose of the loan,major_purchase,4438,0.0935,0.3185,73.8
+purpose,Purpose of the loan,medical,1778,0.1569,-0.272,56.1
+purpose,Purpose of the loan,other,9502,0.1578,-0.2772,56.0
+purpose,Purpose of the loan,small_business,2941,0.2183,-0.6769,44.0
+purpose,Purpose of the loan,wedding,1727,0.11,0.1363,68.3
+purpose,Purpose of the loan,other_rare,3768,0.1484,-0.2051,58.1

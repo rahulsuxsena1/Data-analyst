@@ -1,0 +1,3 @@
+sample,method,titles,covered,accuracy_on_covered
+A_design,keyword rules,300,300,0.92
+B_holdout,keyword rules,150,150,0.7267

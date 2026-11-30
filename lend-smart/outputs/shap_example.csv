@@ -1,0 +1,9 @@
+feature,value,shap_logodds,direction
+Purpose,small_business,1.0755,raises risk
+Recent credit applications,4.0,0.5731,raises risk
+Open accounts,22.0,0.4039,raises risk
+Loan / income,0.38,0.3381,raises risk
+Credit score,717.0,-0.193,lowers risk
+Card utilisation,19.2,-0.1567,lowers risk
+Card balance,21470.0,-0.1014,lowers risk
+Home ownership,MORTGAGE,-0.0784,lowers risk

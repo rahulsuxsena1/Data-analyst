@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lend Smart, Survive the Storm</title>
+<meta name="description" content="Credit risk analytics on 2.26 million real loans: who to lend to, how much, at what profit, and what a 2008-style recession would cost. SQL, Python, scorecards, XGBoost + SHAP, stress testing, Excel, Tableau, Claude API.">
+<meta property="og:title" content="Lend Smart, Survive the Storm: credit risk analytics">
+<meta property="og:description" content="Approving 25% fewer loans earned more, and the policy survives a 2008-style recession. 2.26M real loans.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2a4a'/%3E%3Cpath d='M6 24h20M9 21v-7M14 21v-9M19 21v-6M24 21v-11' stroke='%23f3c35b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .slider-card { display: grid; gap: 18px; }
+  .slider-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .slider-row label { font-weight: 650; }
+  .slider-row output { font-variant-numeric: tabular-nums; font-weight: 750; font-size: 1.4rem; min-width: 3.5ch; color: var(--accent-ink); }
+  input[type=range] { flex: 1; min-width: 200px; accent-color: var(--accent); height: 28px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .kpis div { background: var(--card); padding: 14px 16px; }
+  .kpis b { display: block; font-size: 1.5rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .kpis span { color: var(--muted); font-size: .82rem; }
+  .kpis .pos { color: var(--good); } .kpis .neg { color: var(--alert); }
+  .guard { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .guard li { background: var(--band); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+  .guard li b { display: block; }
+  .shot-img { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); display: block; }
+  .ps { color: var(--muted); font-size: .85rem; margin-top: 10px; }
+  h2 + .grid-2 { margin-top: 28px; }
+  .shot-img { max-width: 860px; margin-left: auto; margin-right: auto; }
+  @media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M6 24h20M9 21v-7M14 21v-9M19 21v-6M24 21v-11" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="brand-full">Lend Smart, Survive the Storm</span><span class="brand-short">Lend Smart</span></a>
+    <nav aria-label="Sections">
+      <a href="#cutoff">Cutoff</a><a href="#policies">Policies</a><a href="#stress">Stress test</a>
+      <a href="#ai">AI</a><a href="#validation">Validation</a><a href="#method">Method</a><a href="../">Project 1</a>
+    </nav>
+    <a class="btn btn-small" id="nav-repo" href="#">View code</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <p class="eyebrow">Data analytics portfolio · Project 2 · Banking &amp; credit risk</p>
+    <h1>Lend Smart, Survive the Storm</h1>
+    <p class="tagline">Who to lend to, how much, and what a recession would cost.</p>
+    <p class="lede">A credit policy built the way a bank's risk team works, on <b>2.26 million real loans</b> including the ones issued
+      in the 2008 crisis: a scorecard that explains every decline, a cutoff chosen for profit, loan limits, a recession stress test,
+      and AI used where it measurably helps.</p>
+    <div class="hero-actions">
+      <a class="btn" id="hero-repo" href="#">View the code</a>
+      <a class="btn btn-ghost" id="hero-memo" href="#">Read the credit policy memo</a>
+    </div>
+    <p class="notice"><span class="dot" aria-hidden="true"></span><strong>Real data.</strong> Lending Club's public loan book, 2007-2018 (US).
+      Every number on this page comes from loans the model never saw while it was being built.</p>
+    <dl class="stats" id="stats"></dl>
+    <ul class="tools" aria-label="Tools used">
+      <li>SQL · DuckDB</li><li>Python · pandas</li><li>Scorecard (WOE/IV)</li><li>XGBoost · SHAP</li>
+      <li>Stress testing</li><li>Excel</li><li>Tableau</li><li>Claude API</li><li>Gmail automation</li>
+    </ul>
+  </section>
+
+  <section class="band" id="cutoff">
+    <div class="wrap">
+      <p class="eyebrow">01 · Try it</p>
+      <h2>Move the approval cutoff and watch the profit</h2>
+      <p class="section-lede">Real 2015 loans, each with its scorecard score and what it actually earned or lost. Approving more people
+        adds interest, but also defaults. The recession-aware cutoff, chosen on 2014 data, is <b id="cut-label"></b> points.</p>
+      <div class="card slider-card">
+        <div class="slider-row">
+          <label for="cut">Approve scores ≥</label>
+          <input type="range" id="cut" min="520" max="650" step="5">
+          <output id="cut-out" for="cut"></output>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="chart" id="chart-score"></div>
+        <p class="ps">Bars: net profit of all 2015 loans at each score (total repaid − amount lent − 5% funding &amp; servicing cost).
+          Blue = approved at this cutoff, grey = declined.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="policies">
+    <p class="eyebrow">02 · Accuracy is not profit</p>
+    <h2>Approving 25% fewer loans earned more than approving everyone</h2>
+    <p class="section-lede" id="policy-lede"></p>
+    <div class="grid-2">
+      <div class="card chart-card"><h3>Net profit by approval rate, 2015</h3><p class="chart-sub">Each line approves the safest applicants first, by its own ranking</p><div class="chart" id="chart-curve"></div></div>
+      <div class="card"><h3>Four policies, same 2015 applicants</h3><p class="chart-sub">At the same approval rate as the scorecard cutoff</p><div id="policy-table"></div></div>
+    </div>
+  </section>
+
+  <section class="band" id="stress">
+    <div class="wrap">
+      <p class="eyebrow">03 · Recession stress test</p>
+      <h2 id="stress-h"></h2>
+      <p class="section-lede">The scorecard never saw the loans issued in 2007-2008. Scoring them now, and comparing borrowers <b>with the same score</b>
+        in the crisis and in calm years (2010-2012), separates "the economy got worse" from "the lender approved weaker people".</p>
+      <div class="grid-2">
+        <div class="card chart-card"><h3>Default rate by score band</h3><p class="chart-sub">Grey: calm years · red: crisis. Lines: 95% range</p><div class="chart" id="chart-band"></div></div>
+        <div class="card chart-card"><h3>If 2008 happened again: projected net profit</h3><p class="chart-sub">2015 book, using decision-time (2014) economics</p><div class="chart" id="chart-stress"></div></div>
+      </div>
+      <div class="callouts" id="stress-callouts"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="vintage">
+    <p class="eyebrow">04 · Early warning</p>
+    <h2>Vintage curves showed trouble two years before those loans finished</h2>
+    <p class="section-lede">Cumulative % of 36-month loans charged off by months since issue, compared at the same age.</p>
+    <div class="card chart-card"><div class="chart" id="chart-vintage"></div><p class="ps" id="psi-note"></p></div>
+  </section>
+
+  <section class="band" id="ai">
+    <div class="wrap">
+      <p class="eyebrow">05 · AI, used where it measurably helps</p>
+      <h2>An AI challenger, an LLM for messy data, and AI-written letters with guardrails</h2>
+      <div class="grid-2">
+        <div class="card"><h3>AI challenger (XGBoost) vs scorecard</h3><p class="chart-sub" id="ch-sub"></p><div id="ch-table"></div>
+          <h3 style="margin-top:18px">What drives it (SHAP)</h3><div class="chart" id="chart-shap"></div></div>
+        <div class="card"><h3>185,000 free-text job titles → 22 occupations</h3>
+          <p class="chart-sub">"RN", "registerd nurse", "boeing co"… Claude classifies them; accuracy is measured on a held-out, hand-labelled sample.</p>
+          <div id="title-table"></div>
+          <h3 style="margin-top:18px">Occupation carries signal the scorecard misses</h3>
+          <p class="chart-sub">Actual default minus scorecard prediction, percentage points (2014-15 loans)</p>
+          <div class="chart" id="chart-occ"></div></div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>Decision app: apply → score → AI letter → guardrails → Gmail</h3>
+        <p class="chart-sub">The letter model only sees the facts of the decision. Every letter must pass seven checks or a fixed template is sent instead.</p>
+        <ul class="guard">
+          <li><b>Right decision</b>approval says approved; decline never does</li>
+          <li><b>Reasons complete</b>every reason code is stated</li>
+          <li><b>No invented reasons</b>nothing beyond the reason codes</li>
+          <li><b>Numbers match</b>every $ and % comes from the decision</li>
+          <li><b>No sensitive topics</b>no age, gender, race, religion, health…</li>
+          <li><b>Notice of rights</b>required sentence, word for word</li>
+          <li><b>Length</b>at most 250 words</li>
+        </ul>
+        <p class="ps">Email safety: dry run by default, recipient allowlist, hourly limit, every attempt logged, app password only in a private .env file.</p>
+        <img class="shot-img" src="images/10_decision_app.png" alt="Screenshot of the Lend Smart decision app showing an approved application, the scorecard result and the decision letter" loading="lazy" style="margin-top:16px">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="validation">
+    <p class="eyebrow">06 · Validated like a bank, reported honestly</p>
+    <h2>Out-of-time tests, a benchmark against the lender, and the traps</h2>
+    <div class="grid-2">
+      <div class="card"><h3>Scorecard vs Lending Club's own grade (Gini)</h3><p class="chart-sub">Learned on 2010-13 only. Higher = better separation of good and bad borrowers</p><div id="gini-table"></div>
+        <p class="ps">On 2015 the lender's grade separates risk better (it uses far more bureau data), yet the scorecard policy earns more. Accuracy is not profit.</p></div>
+      <div class="card"><h3>The leakage trap</h3><p class="chart-sub">Same model, plus three columns only known after the loan was issued</p><div id="leak-table"></div>
+        <h3 style="margin-top:18px">What this project does not claim</h3>
+        <ul class="limits">
+          <li><strong>US data, one lender.</strong> The method transfers to CIBIL/RBI; the numbers don't.</li>
+          <li><strong>Only approved loans have outcomes</strong> (reject inference not solved).</li>
+          <li><strong>Profit uses the lender's pricing</strong> and a 5% cost assumption (results hold at 3% and 7%).</li>
+          <li><strong>The next recession may not look like 2008.</strong></li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section class="band" id="method">
+    <div class="wrap">
+      <p class="eyebrow">07 · Method</p>
+      <h2>One command rebuilds it all from 1.7 GB of raw data in about six minutes</h2>
+      <ol class="pipeline" id="pipeline"></ol>
+      <div class="links" id="links"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner" id="footer"></div></footer>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

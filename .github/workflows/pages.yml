@@ -5,7 +5,8 @@ name: Deploy showcase site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "outputs/**", "images/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "outputs/**", "images/**", "lend-smart/site/**", "lend-smart/outputs/**",
+            "lend-smart/images/**", "lend-smart/tableau_data/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -28,8 +29,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build site data from pipeline outputs (standard library only)
-        run: python site/build_site.py
+      - name: Build both project pages from pipeline outputs (standard library only)
+        run: |
+          python site/build_site.py
+          python lend-smart/site/build_site.py
+          rm -rf site/lend-smart && mkdir -p site/lend-smart
+          cp -r lend-smart/site/index.html lend-smart/site/app.js lend-smart/site/data.js lend-smart/site/styles.css lend-smart/site/images site/lend-smart/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

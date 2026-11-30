@@ -1,0 +1,18 @@
+{
+ "multiplier": 1.465930408208725,
+ "ci_low": 1.3682627949561694,
+ "ci_high": 1.5682585377131257,
+ "crisis_years": [
+  2007,
+  2008
+ ],
+ "calm_years": [
+  2010,
+  2012
+ ],
+ "crisis_loans": 2992,
+ "crisis_default_rate": 0.21858288770053477,
+ "calm_default_rate": 0.12591604597838957,
+ "crisis_return_pct": 1.2220673304569105,
+ "calm_return_pct": 9.949545689594377
+}

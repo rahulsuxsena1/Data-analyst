@@ -1,0 +1,128 @@
+{
+ "keep": [
+  "fico",
+  "annual_inc",
+  "mort_acc",
+  "loan_to_income",
+  "dti",
+  "revol_util",
+  "inq_last_6mths",
+  "home_ownership",
+  "purpose"
+ ],
+ "coefs": {
+  "fico": -0.8265729193078121,
+  "annual_inc": -0.6442775406890417,
+  "mort_acc": -0.27061247576739744,
+  "loan_to_income": -0.6576117073045898,
+  "dti": -0.48872318710297347,
+  "revol_util": -0.2244931876444587,
+  "inq_last_6mths": -1.1403965356071364,
+  "home_ownership": -0.28524957159564035,
+  "purpose": -1.0348815277093704
+ },
+ "factor": 28.85390081777927,
+ "offset": 521.8621880878296,
+ "rare_purposes": [
+  "educational",
+  "house",
+  "moving",
+  "renewable_energy",
+  "vacation"
+ ],
+ "points": {
+  "fico": {
+   "(670.0, 680.0]": 57.3,
+   "(680.0, 690.0]": 60.0,
+   "(690.0, 700.0]": 63.0,
+   "(700.0, 710.0]": 67.1,
+   "(710.0, 720.0]": 71.0,
+   "(720.0, 735.0]": 74.0,
+   "(735.0, 750.0]": 78.2,
+   "(750.0, 775.0]": 84.4,
+   "(775.0, max]": 94.0,
+   "(min, 670.0]": 54.0
+  },
+  "annual_inc": {
+   "(100000.0, 150000.0]": 73.8,
+   "(150000.0, max]": 73.1,
+   "(30000.0, 40000.0]": 58.2,
+   "(40000.0, 50000.0]": 61.4,
+   "(50000.0, 65000.0]": 64.3,
+   "(65000.0, 80000.0]": 67.6,
+   "(80000.0, 100000.0]": 71.3,
+   "(min, 30000.0]": 55.7
+  },
+  "mort_acc": {
+   "(0.0, 1.0]": 64.4,
+   "(1.0, 3.0]": 65.9,
+   "(3.0, max]": 66.7,
+   "(min, 0.0]": 62.7
+  },
+  "loan_to_income": {
+   "(0.05, 0.1]": 67.9,
+   "(0.1, 0.15]": 67.8,
+   "(0.15, 0.2]": 65.5,
+   "(0.2, 0.25]": 64.2,
+   "(0.25, 0.3]": 60.9,
+   "(0.3, 0.4]": 58.0,
+   "(0.4, max]": 57.1,
+   "(min, 0.05]": 69.8
+  },
+  "dti": {
+   "(10.0, 15.0]": 66.2,
+   "(15.0, 20.0]": 63.9,
+   "(20.0, 25.0]": 62.0,
+   "(25.0, 30.0]": 60.1,
+   "(30.0, max]": 59.2,
+   "(5.0, 10.0]": 67.7,
+   "(min, 5.0]": 68.2
+  },
+  "revol_util": {
+   "(20.0, 40.0]": 65.4,
+   "(40.0, 60.0]": 64.5,
+   "(60.0, 75.0]": 63.8,
+   "(75.0, 90.0]": 63.2,
+   "(90.0, max]": 62.3,
+   "(min, 20.0]": 67.4
+  },
+  "inq_last_6mths": {
+   "(0.0, 1.0]": 62.5,
+   "(1.0, 2.0]": 56.9,
+   "(2.0, 3.0]": 52.8,
+   "(3.0, max]": 50.6,
+   "(min, 0.0]": 69.6
+  },
+  "home_ownership": {
+   "MORTGAGE": 65.9,
+   "OTHER": 59.1,
+   "OWN": 63.7,
+   "RENT": 62.8
+  },
+  "purpose": {
+   "car": 74.7,
+   "credit_card": 69.8,
+   "debt_consolidation": 63.2,
+   "home_improvement": 68.7,
+   "major_purchase": 73.8,
+   "medical": 56.1,
+   "other": 56.0,
+   "small_business": 44.0,
+   "wedding": 68.3,
+   "other_rare": 58.1
+  }
+ },
+ "reasons": {
+  "fico": "Credit score",
+  "annual_inc": "Annual income",
+  "mort_acc": "Mortgage accounts",
+  "loan_to_income": "Loan amount relative to income",
+  "dti": "Existing debt payments relative to income",
+  "revol_util": "Share of card limits already used",
+  "inq_last_6mths": "Recent credit applications (last 6 months)",
+  "home_ownership": "Home ownership",
+  "purpose": "Purpose of the loan"
+ },
+ "wrong_sign_dropped": [],
+ "intercept": -1.954749707132429
+}

@@ -1,0 +1,5 @@
+group,loans,default_rate,net_return_pct
+Both approve,175883,0.0982,2.2786
+Scorecard only (swap-in),35165,0.2225,0.9563
+Grade only (swap-out),35165,0.181,0.8295
+Both decline,36574,0.2905,-1.4478

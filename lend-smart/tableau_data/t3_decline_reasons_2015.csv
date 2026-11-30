@@ -1,0 +1,20 @@
+reason,rank,declines
+Annual income,1,20
+Annual income,2,38700
+Annual income,3,17928
+Credit score,1,71416
+Credit score,2,281
+Credit score,3,32
+Existing debt payments relative to income,2,28
+Existing debt payments relative to income,3,2658
+Home ownership,3,2
+Loan amount relative to income,2,5138
+Loan amount relative to income,3,18114
+Mortgage accounts,3,15
+Purpose of the loan,1,298
+Purpose of the loan,2,15400
+Purpose of the loan,3,25173
+Recent credit applications (last 6 months),1,5
+Recent credit applications (last 6 months),2,12192
+Recent credit applications (last 6 months),3,7797
+Share of card limits already used,3,20
