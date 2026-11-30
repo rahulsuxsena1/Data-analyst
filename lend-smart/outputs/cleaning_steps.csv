@@ -1,0 +1,12 @@
+step,rows_before,rows_after,note
+Load (all accepted loans),2260668,2260668,2007-2018 Lending Club export
+Parse text formats,2260668,2260668,"""36 months"" -> 36, ""13.5%"" -> 13.5, ""10+ years"" -> 10, ""Dec-2015"" -> date"
+"Drop rows without issue date, amount or status",2260668,2260668,unusable rows
+Define outcome,2260668,2260668,"bad = Charged Off/Default; good = Fully Paid; open = still running (Current, Late, Grace)"
+Null impossible values,2260668,2260668,"2,563 DTI outside 0-100 and revolving utilisation > 150% set to missing; 1,671 loans with no positive income flagged"
+"Add realised profit, EAD, LGD, months to default",2260668,2260668,profit = total received - amount lent; EAD = principal still owed at default; LGD = share of EAD not recovered
+Model base: 36-month loans only,2260668,1609754,60-month loans issued after 2013 have not finished
+Model base: issued 2007-2015,1609754,621169,all reached their end date by the Dec 2018 snapshot
+Model base: final outcome only,621169,621022,a few matured loans were still Late or in Grace
+Model base: individual applications,621022,620783,joint income/DTI are combined values
+Model base: positive income,620783,620779,income is needed for affordability and limits

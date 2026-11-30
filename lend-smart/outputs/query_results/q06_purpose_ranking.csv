@@ -1,0 +1,12 @@
+purpose,loans,default_rate_pct,risk_rank
+small_business,7549,22.8,1
+moving,4662,19.2,2
+house,2614,17.6,3
+medical,6958,17.1,4
+other,34071,16.2,5
+vacation,4327,15.6,6
+debt_consolidation,351647,14.6,7
+home_improvement,35813,12.5,8
+major_purchase,13025,12.4,9
+credit_card,150330,11.6,10
+car,6954,11.5,11

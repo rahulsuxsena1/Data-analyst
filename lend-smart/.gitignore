@@ -1,0 +1,10 @@
+# Data is downloaded by src/download_data.py (too large for GitHub)
+data/raw/
+data/interim/
+data/clean/
+*.duckdb
+# secrets: Gmail app password and API keys live only in .env on your own machine
+.env
+__pycache__/
+.pytest_cache/
+.venv/
