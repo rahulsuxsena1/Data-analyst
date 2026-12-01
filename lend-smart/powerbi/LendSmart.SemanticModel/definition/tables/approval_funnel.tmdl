@@ -1,0 +1,52 @@
+table approval_funnel
+	lineageTag: 3a58b215-3a68-51aa-81e5-1ab680ab00f1
+
+	measure 'Approval Rate' = DIVIDE ( SUM ( approval_funnel[approved] ), SUM ( approval_funnel[applications] ) )
+		formatString: 0.0%
+		lineageTag: 9608ce04-53ca-5832-8450-1959c08f8f4c
+
+	column year
+		dataType: int64
+		formatString: #,0
+		lineageTag: 70088f4c-d7ce-52f2-99a2-e06db0663b95
+		summarizeBy: none
+		sourceColumn: year
+
+	column approved
+		dataType: int64
+		formatString: #,0
+		lineageTag: ba3dcfd1-25f4-55cb-895f-7463b560bcf4
+		summarizeBy: sum
+		sourceColumn: approved
+
+	column rejected
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8ab07be2-1436-5854-b6d9-fdcdc19e20ff
+		summarizeBy: sum
+		sourceColumn: rejected
+
+	column applications
+		dataType: int64
+		formatString: #,0
+		lineageTag: 16272a53-e982-594f-a855-38e2da921b79
+		summarizeBy: sum
+		sourceColumn: applications
+
+	column approval_rate_pct
+		dataType: double
+		lineageTag: 1912900f-790c-5da9-9c9a-b65260fbaa69
+		summarizeBy: sum
+		sourceColumn: approval_rate_pct
+
+	partition approval_funnel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t12_approval_funnel.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"year", Int64.Type}, {"approved", Int64.Type}, {"rejected", Int64.Type}, {"applications", Int64.Type}, {"approval_rate_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

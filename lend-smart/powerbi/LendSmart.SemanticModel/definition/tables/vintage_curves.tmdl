@@ -1,0 +1,45 @@
+table vintage_curves
+	lineageTag: 67f019e2-45ea-55be-aee1-306604f7ddc0
+
+	measure 'Cumulative Charged Off' = SUM ( vintage_curves[cum_default_pct] ) / 100
+		formatString: 0.0%
+		lineageTag: 6d3af889-23f3-528e-b1c7-e3a47e809924
+
+	column vintage_year
+		dataType: int64
+		formatString: #,0
+		lineageTag: 384eaa56-1367-5e6f-adf0-e5aebf3f1085
+		summarizeBy: none
+		sourceColumn: vintage_year
+
+	column months_on_book
+		dataType: int64
+		formatString: #,0
+		lineageTag: 18bc5142-4139-56da-9889-3a361cacbb43
+		summarizeBy: none
+		sourceColumn: months_on_book
+
+	column loans_old_enough
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4ed52427-4592-5613-a17b-70fbbd09ee0e
+		summarizeBy: sum
+		sourceColumn: loans_old_enough
+
+	column cum_default_pct
+		dataType: double
+		lineageTag: 49d9f7a7-e8b6-5db1-8426-b0f774fabe44
+		summarizeBy: sum
+		sourceColumn: cum_default_pct
+
+	partition vintage_curves = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t6_vintage_curves.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"vintage_year", Int64.Type}, {"months_on_book", Int64.Type}, {"loans_old_enough", Int64.Type}, {"cum_default_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

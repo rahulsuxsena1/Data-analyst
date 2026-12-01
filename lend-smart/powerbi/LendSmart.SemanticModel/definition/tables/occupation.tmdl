@@ -1,0 +1,57 @@
+table occupation
+	lineageTag: 8271960e-7d92-5319-a797-ad152cf9577a
+
+	measure 'Default vs Prediction (pts)' = SUM ( occupation[actual_minus_predicted_pts] )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: c6580a4d-7edb-50a7-a127-1eaf8ce19073
+
+	column occupation
+		dataType: string
+		lineageTag: c3793e8f-57f6-59bc-93e4-570ab679c44f
+		summarizeBy: none
+		sourceColumn: occupation
+
+	column loans
+		dataType: int64
+		formatString: #,0
+		lineageTag: 837f7e22-929a-5369-aff0-30eed63f8e6e
+		summarizeBy: sum
+		sourceColumn: loans
+
+	column actual_default
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 86f8ea1e-f307-5b10-90cd-6312c2b748db
+		summarizeBy: sum
+		sourceColumn: actual_default
+
+	column predicted_default
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 24ade257-3a1c-5541-9393-98ba93e0fd96
+		summarizeBy: sum
+		sourceColumn: predicted_default
+
+	column actual_minus_predicted_pts
+		dataType: double
+		lineageTag: 62c16056-f36f-55a1-945f-d0756e5488fa
+		summarizeBy: sum
+		sourceColumn: actual_minus_predicted_pts
+
+	column group_name
+		dataType: string
+		lineageTag: 86ccba1b-c669-5030-9913-60dab76b3e21
+		summarizeBy: none
+		sourceColumn: group_name
+
+	partition occupation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t11_occupation_vs_scorecard.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"occupation", type text}, {"loans", Int64.Type}, {"actual_default", type number}, {"predicted_default", type number}, {"actual_minus_predicted_pts", type number}, {"group_name", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

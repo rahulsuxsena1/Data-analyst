@@ -43,7 +43,7 @@ def main():
                  "cutoff": policy["cutoff_score"], "multiplier": stress["multiplier"],
                  "multLo": stress["ci_low"], "multHi": stress["ci_high"], "crisisLoans": stress["crisis_loans"],
                  "lgd": policy["lgd"], "ead": policy["ead_share"]},
-        "scoreEconomics": rows(ROOT / "tableau_data" / "t2_score_economics_2015.csv"),
+        "scoreEconomics": rows(ROOT / "powerbi_data" / "t2_score_economics_2015.csv"),
         "policies": rows(OUT / "policy_comparison_2015.csv"),
         "profitCurve": rows(OUT / "profit_curve_2015.csv"),
         "portfolioStress": rows(OUT / "portfolio_stress_2015.csv"),

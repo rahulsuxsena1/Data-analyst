@@ -1,0 +1,72 @@
+table profit_curve
+	lineageTag: 4eea424c-5953-512c-b194-b8d9db7ce7cd
+
+	measure 'Scorecard ($M)' = SUM ( profit_curve[scorecard_net_profit_musd] )
+		formatString: 0.0
+		lineageTag: 81cdfef4-eb54-5883-8397-4f7b9b10db2c
+
+	measure 'Lending Club grade ($M)' = SUM ( profit_curve[lc_grade_net_profit_musd] )
+		formatString: 0.0
+		lineageTag: 78a31d5c-718b-5f52-b00c-2fbdf0fefdfb
+
+	measure 'AI challenger ($M)' = SUM ( profit_curve[challenger_net_profit_musd] )
+		formatString: 0.0
+		lineageTag: 3d0d2738-9df1-5048-b477-91ffb1e70787
+
+	column approval_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: fc7e5be6-a52d-5b19-8064-7ab3e6576ec0
+		summarizeBy: sum
+		sourceColumn: approval_rate
+
+	column scorecard_net_profit_musd
+		dataType: double
+		lineageTag: b9f51a73-964c-5a87-b83d-8e3a3c1d8644
+		summarizeBy: sum
+		sourceColumn: scorecard_net_profit_musd
+
+	column scorecard_default_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7994a132-2e11-5920-99c3-f0b4e534910d
+		summarizeBy: sum
+		sourceColumn: scorecard_default_rate
+
+	column lc_grade_net_profit_musd
+		dataType: double
+		lineageTag: a200e60d-3390-528f-9bd1-d8244d7cb5eb
+		summarizeBy: sum
+		sourceColumn: lc_grade_net_profit_musd
+
+	column lc_grade_default_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: dea70afc-728d-5b14-9ac2-5bf77127935c
+		summarizeBy: sum
+		sourceColumn: lc_grade_default_rate
+
+	column challenger_net_profit_musd
+		dataType: double
+		lineageTag: 46eda7fa-eadf-5b42-9bda-e1448057ab21
+		summarizeBy: sum
+		sourceColumn: challenger_net_profit_musd
+
+	column challenger_default_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e9633c8f-2400-506a-811e-72243433f962
+		summarizeBy: sum
+		sourceColumn: challenger_default_rate
+
+	partition profit_curve = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t7_profit_curve_2015.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"approval_rate", type number}, {"scorecard_net_profit_musd", type number}, {"scorecard_default_rate", type number}, {"lc_grade_net_profit_musd", type number}, {"lc_grade_default_rate", type number}, {"challenger_net_profit_musd", type number}, {"challenger_default_rate", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
     paths: ["site/**", "outputs/**", "images/**", "lend-smart/site/**", "lend-smart/outputs/**",
-            "lend-smart/images/**", "lend-smart/tableau_data/**", ".github/workflows/pages.yml"]
+            "lend-smart/images/**", "lend-smart/powerbi_data/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:

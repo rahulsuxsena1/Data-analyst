@@ -1,0 +1,88 @@
+table crisis_vs_calm
+	lineageTag: 13a8c375-9f6d-5b48-9f91-0040c5131d3c
+
+	measure 'Calm Default Rate' = SUM ( crisis_vs_calm[calm_default] )
+		formatString: 0.0%
+		lineageTag: 03ca7737-8c8e-5717-8a27-4a4ef0de01f1
+
+	measure 'Crisis Default Rate' = SUM ( crisis_vs_calm[crisis_default] )
+		formatString: 0.0%
+		lineageTag: 0450cdd8-d21d-557f-b723-02a58d6a07fe
+
+	column score_band
+		dataType: string
+		lineageTag: 63559e29-3c02-5431-bc64-346406e2a52f
+		summarizeBy: none
+		sourceColumn: score_band
+
+	column crisis_loans
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6fdf0327-49b4-511f-9699-a5f4b5a33ff0
+		summarizeBy: sum
+		sourceColumn: crisis_loans
+
+	column crisis_default
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f679bebf-a464-5ca5-88f4-ce2b9a696d1c
+		summarizeBy: sum
+		sourceColumn: crisis_default
+
+	column crisis_ci_low
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4ddb1787-c3c0-5efb-be1b-709a0d72f920
+		summarizeBy: sum
+		sourceColumn: crisis_ci_low
+
+	column crisis_ci_high
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a0380c3f-e059-5ad7-8214-62220d3032cc
+		summarizeBy: sum
+		sourceColumn: crisis_ci_high
+
+	column calm_loans
+		dataType: int64
+		formatString: #,0
+		lineageTag: c47d8d82-e415-5373-a5ac-c1fd0c1a96da
+		summarizeBy: sum
+		sourceColumn: calm_loans
+
+	column calm_default
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c78f2f32-e552-5768-ac8d-1878cd243a4d
+		summarizeBy: sum
+		sourceColumn: calm_default
+
+	column multiplier
+		dataType: double
+		lineageTag: ee8c4f32-93be-599b-9d22-31151d5161a3
+		summarizeBy: sum
+		sourceColumn: multiplier
+
+	column crisis_return_pct
+		dataType: double
+		lineageTag: 6f0eff73-aa9c-5202-96e3-8364e4ced225
+		summarizeBy: sum
+		sourceColumn: crisis_return_pct
+
+	column calm_return_pct
+		dataType: double
+		lineageTag: d186830a-9612-5feb-ae5d-ac591f3efd9e
+		summarizeBy: sum
+		sourceColumn: calm_return_pct
+
+	partition crisis_vs_calm = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t10_crisis_vs_calm_by_band.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"score_band", type text}, {"crisis_loans", Int64.Type}, {"crisis_default", type number}, {"crisis_ci_low", type number}, {"crisis_ci_high", type number}, {"calm_loans", Int64.Type}, {"calm_default", type number}, {"multiplier", type number}, {"crisis_return_pct", type number}, {"calm_return_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

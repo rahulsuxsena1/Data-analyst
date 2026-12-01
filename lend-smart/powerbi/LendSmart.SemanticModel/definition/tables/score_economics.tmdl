@@ -1,0 +1,97 @@
+table score_economics
+	lineageTag: fd804d0a-a6e3-54f0-a8fd-0e30645b1130
+
+	measure 'Approved Loans' =
+			VAR c = [Cutoff Value]
+			RETURN
+			    CALCULATE ( SUM ( score_economics[loans] ), score_economics[score] >= c )
+		formatString: #,0
+		displayFolder: Cutoff
+		lineageTag: b45e3d48-c583-5eca-b85e-11b917720e2a
+
+	measure 'Approval Share' = DIVIDE ( [Approved Loans], SUM ( score_economics[loans] ) )
+		formatString: 0.0%
+		displayFolder: Cutoff
+		lineageTag: 0a33225c-5a74-5fff-b344-c6381e3923e5
+
+	measure 'Approved Default Rate' =
+			VAR c = [Cutoff Value]
+			RETURN
+			    DIVIDE ( CALCULATE ( SUM ( score_economics[defaults] ), score_economics[score] >= c ), [Approved Loans] )
+		formatString: 0.0%
+		displayFolder: Cutoff
+		lineageTag: 46a2678a-1754-5220-aa52-7486ab299e30
+
+	measure 'Net Profit at Cutoff ($M)' =
+			VAR c = [Cutoff Value]
+			RETURN
+			    CALCULATE ( SUM ( score_economics[net_profit_usd] ), score_economics[score] >= c ) / 1000000
+		formatString: $#,0.0
+		displayFolder: Cutoff
+		lineageTag: a91d5b62-2432-5681-a9f1-075f61d6e1de
+
+	measure 'Profit vs Approve-All ($M)' = [Net Profit at Cutoff ($M)] - SUM ( score_economics[net_profit_usd] ) / 1000000
+		formatString: +$#,0.0;-$#,0.0;$0.0
+		displayFolder: Cutoff
+		lineageTag: deb71f79-4309-556e-89f6-f0165f1d62ac
+
+	measure 'Profit Approved ($M)' =
+			VAR c = [Cutoff Value]
+			RETURN
+			    IF ( MAX ( score_economics[score] ) >= c, SUM ( score_economics[net_profit_usd] ) / 1000000 )
+		formatString: 0.00
+		displayFolder: Cutoff
+		lineageTag: fdfafabb-1b19-545d-b359-1e56649a40d3
+
+	measure 'Profit Declined ($M)' =
+			VAR c = [Cutoff Value]
+			RETURN
+			    IF ( MAX ( score_economics[score] ) < c, SUM ( score_economics[net_profit_usd] ) / 1000000 )
+		formatString: 0.00
+		displayFolder: Cutoff
+		lineageTag: 30b2af31-519d-5ea6-afa8-1a9e6d47d5d2
+
+	column score
+		dataType: int64
+		formatString: #,0
+		lineageTag: f82eb763-b0e2-5c9b-8c5e-d9a211b81693
+		summarizeBy: none
+		sourceColumn: score
+
+	column loans
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9f9aa934-39f9-5610-85a6-fcb1712100a0
+		summarizeBy: sum
+		sourceColumn: loans
+
+	column defaults
+		dataType: int64
+		formatString: #,0
+		lineageTag: b0e2f285-8793-50b8-a62e-1b7af5ed5f65
+		summarizeBy: sum
+		sourceColumn: defaults
+
+	column funded_usd
+		dataType: double
+		lineageTag: 66411807-e6a0-5b35-b366-7b95e3515079
+		summarizeBy: sum
+		sourceColumn: funded_usd
+
+	column net_profit_usd
+		dataType: double
+		lineageTag: 9c357f31-44f8-5b79-b1bd-58fed74aadbc
+		summarizeBy: sum
+		sourceColumn: net_profit_usd
+
+	partition score_economics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t2_score_economics_2015.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"score", Int64.Type}, {"loans", Int64.Type}, {"defaults", Int64.Type}, {"funded_usd", type number}, {"net_profit_usd", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

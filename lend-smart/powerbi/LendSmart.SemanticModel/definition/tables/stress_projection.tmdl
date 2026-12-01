@@ -1,0 +1,67 @@
+table stress_projection
+	lineageTag: 80411163-9c63-5fad-b692-e815c599cc1d
+
+	measure 'Projected Net Profit ($M)' = SUM ( stress_projection[net_profit_musd] )
+		formatString: #,0
+		lineageTag: c800e7a5-d8c7-51e3-b74d-fe10a6100f21
+
+	column book
+		dataType: string
+		lineageTag: 317f3b88-0523-557e-b966-86e80c4b2f2c
+		summarizeBy: none
+		sourceColumn: book
+
+	column scenario
+		dataType: string
+		lineageTag: aa6f3b96-dcbe-5060-8ea7-4dc7f597dd3a
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column funded_musd
+		dataType: double
+		lineageTag: 6d9d02e1-f9aa-5cd0-b88e-474440547bdf
+		summarizeBy: sum
+		sourceColumn: funded_musd
+
+	column expected_default_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 092e00ec-1bc0-5e04-befb-d559b87a66d3
+		summarizeBy: sum
+		sourceColumn: expected_default_rate
+
+	column expected_loss_musd
+		dataType: double
+		lineageTag: ad4d4493-ddaf-5ab9-b996-ddfb4e7b8a13
+		summarizeBy: sum
+		sourceColumn: expected_loss_musd
+
+	column expected_loss_pct
+		dataType: double
+		lineageTag: 1a0e5be6-1215-5342-b129-3784a7470de1
+		summarizeBy: sum
+		sourceColumn: expected_loss_pct
+
+	column net_profit_musd
+		dataType: double
+		lineageTag: 344cd8df-a145-5c55-9207-f7700e325913
+		summarizeBy: sum
+		sourceColumn: net_profit_musd
+
+	column net_return_pct
+		dataType: double
+		lineageTag: 75b4dc7b-f409-5bb0-bc65-4d7801b661fc
+		summarizeBy: sum
+		sourceColumn: net_return_pct
+
+	partition stress_projection = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t9_portfolio_stress.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"book", type text}, {"scenario", type text}, {"funded_musd", type number}, {"expected_default_rate", type number}, {"expected_loss_musd", type number}, {"expected_loss_pct", type number}, {"net_profit_musd", type number}, {"net_return_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -3,7 +3,7 @@
 **Who to lend to, how much, and what a recession would cost.** A bank-style credit risk project on **2.26 million real loans**
 (Lending Club, 2007-2018), including the loans issued during the 2008 crisis.
 
-SQL (DuckDB) · Python · scorecard modelling · XGBoost + SHAP · stress testing · Excel · Tableau · Claude API · Gmail automation
+SQL (DuckDB) · Python · scorecard modelling · XGBoost + SHAP · stress testing · Excel · Power BI · Claude API · Gmail automation
 
 > **The pitch:** "I built a credit policy for a bank: who to lend to, how much, how profitable that is, and how much it would
 > lose in a recession, from 2.26 million real loans. I used AI where it adds value and measured it: an AI challenger model
@@ -11,7 +11,7 @@ SQL (DuckDB) · Python · scorecard modelling · XGBoost + SHAP · stress testin
 > guardrails and emailed automatically."
 
 [Credit policy memo](docs/credit_policy_memo.md) · [Excel scorecard](outputs/Lend_Smart_Scorecard.xlsx) · [SQL](sql/queries.sql) ·
-[Decision app](app/streamlit_app.py) · [Tableau guide](docs/TABLEAU_GUIDE.md) · [Interview prep](docs/interview_prep.md)
+[Decision app](app/streamlit_app.py) · [Power BI dashboard](docs/POWERBI_GUIDE.md) · [Interview prep](docs/interview_prep.md)
 
 ---
 
@@ -58,7 +58,7 @@ Net profit = total repaid − amount lent − 5% funding & servicing cost (an ex
 | **Excel** | Working scorecard calculator: type an applicant, get score, PD, decision, reasons and loan limit, all live formulas; cross-checked against Python on real applicants | [`outputs/Lend_Smart_Scorecard.xlsx`](outputs/Lend_Smart_Scorecard.xlsx) |
 | **LLM data cleaning** | 185,000 job titles → 22 occupation groups with Claude, scored on a **held-out** hand-labelled sample against keyword rules | [`src/job_titles.py`](src/job_titles.py) |
 | **Decision app + email** | Apply → score → AI-written letter checked by **7 guardrails** → Gmail (allowlist, dry-run by default, rate limit, log) | [`app/`](app/), [`src/letters.py`](src/letters.py), [`src/emailer.py`](src/emailer.py) |
-| **Tableau** | 12 compact tables + a 3-dashboard build guide with a live cutoff slider | [`tableau_data/`](tableau_data/), [`docs/TABLEAU_GUIDE.md`](docs/TABLEAU_GUIDE.md) |
+| **Power BI** | 3-page report generated as a Power BI Project: 12 tables, 25 DAX measures, and a **live cutoff slicer** (calculated parameter table) that recomputes approvals, defaults and profit. Validated with Microsoft's TMDL reader and report schemas | [`powerbi/`](powerbi/), [`powerbi_data/`](powerbi_data/), [`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md) |
 
 ## More findings
 

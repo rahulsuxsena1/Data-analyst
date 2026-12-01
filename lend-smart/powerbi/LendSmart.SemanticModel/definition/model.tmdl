@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "portfolio", "score_economics", "decline_reasons", "by_state", "purpose_grade", "vintage_curves", "profit_curve", "policies", "stress_projection", "crisis_vs_calm", "occupation", "approval_funnel"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table portfolio
+ref table score_economics
+ref table decline_reasons
+ref table by_state
+ref table purpose_grade
+ref table vintage_curves
+ref table profit_curve
+ref table policies
+ref table stress_projection
+ref table crisis_vs_calm
+ref table occupation
+ref table approval_funnel
+ref table Cutoff

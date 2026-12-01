@@ -11,7 +11,7 @@ Read this out loud until you can answer without looking. If an answer feels shak
 > and how much the bank would lose if a 2008-style recession hit. Instead of stopping at model accuracy, I chose the approval
 > cutoff for profit: approving 25% fewer loans earned $2.7 million more on a year the model never saw. I measured the recession
 > effect from the real 2008 loans in the data: at the same score, defaults were 1.47 times higher, and I picked a cutoff that
-> stays profitable even then. I also used AI where it helps, and measured it: an XGBoost challenger explained with SHAP,
+> stays profitable even then, and put it all in a Power BI report with a live cutoff slicer. I also used AI where it helps, and measured it: an XGBoost challenger explained with SHAP,
 > an LLM to clean 185,000 job titles, and AI-written decision letters with guardrails that are emailed automatically."
 
 ---
@@ -136,6 +136,30 @@ The smaller book earns more in a recession.
 
 **Q: Limitations?**
 Only ~3,000 crisis loans, so I report a range. And the next recession may not look like 2008.
+
+---
+
+## Power BI
+
+**Q: How does the cutoff slicer work?**
+`Cutoff` is a calculated table, `GENERATESERIES(520, 650, 5)`. The slicer lists its values, and the measure
+`Cutoff Value = SELECTEDVALUE(Cutoff[Value], 570)` reads the choice (570 if nothing is selected). Every strategy measure
+filters the score table with it. It's the same mechanism as Power BI's What-if parameter, written out by hand.
+
+**Q: Why the `VAR c = [Cutoff Value]` line?**
+`CALCULATE` doesn't accept a measure inside a column filter like `score >= [Cutoff Value]`. Storing it in a variable first
+evaluates it once, outside the filter, which is both legal and faster.
+
+**Q: Why does your default-rate card filter to 36-month loans issued up to 2015?**
+Without it the card shows about 20% instead of 13.9%: recent loans only count if they ended early, which means mostly early
+defaults. It's the unfinished-loans trap, and the measure is where you stop it reaching a manager's dashboard.
+
+**Q: Why no relationships in the model?**
+Each table is a pre-aggregated summary for one view; none needs to filter another. With the raw loan table I'd build a star
+schema, like in my first project.
+
+**Q: Why build the report as a PBIP instead of a .pbix?**
+A Power BI Project is plain text, so every measure and visual is reviewable in git and can be regenerated from the pipeline.
 
 ---
 

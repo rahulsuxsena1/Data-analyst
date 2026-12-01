@@ -1,0 +1,5 @@
+expression DataFolder = "C:\LendSmart\powerbi_data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 8c6c4a9f-35e8-5548-8f84-bd733bb21e5f
+
+	annotation PBI_ResultType = Text
+

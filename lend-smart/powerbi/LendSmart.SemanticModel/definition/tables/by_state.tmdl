@@ -1,0 +1,44 @@
+table by_state
+	lineageTag: a2be336d-4c17-52af-a8af-d487c622e576
+
+	measure 'State Funded ($M)' = SUM ( by_state[funded_usd] ) / 1000000
+		formatString: #,0
+		lineageTag: c023df9d-4d14-573e-a299-063b563e9533
+
+	column addr_state
+		dataType: string
+		lineageTag: 8b3babe9-859d-5f26-bdc3-6b2d37cb9317
+		summarizeBy: none
+		sourceColumn: addr_state
+
+	column loans
+		dataType: int64
+		formatString: #,0
+		lineageTag: b64107f6-60d0-59c7-b152-11a6d68767ce
+		summarizeBy: sum
+		sourceColumn: loans
+
+	column funded_usd
+		dataType: double
+		lineageTag: 947a967a-5855-5e9a-9ded-249923672f32
+		summarizeBy: sum
+		sourceColumn: funded_usd
+
+	column default_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 243f3db0-34d4-5b28-952d-ea6bc95a8031
+		summarizeBy: sum
+		sourceColumn: default_rate
+
+	partition by_state = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t4_by_state.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"addr_state", type text}, {"loans", Int64.Type}, {"funded_usd", type number}, {"default_rate", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

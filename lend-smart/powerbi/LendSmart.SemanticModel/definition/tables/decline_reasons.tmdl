@@ -1,0 +1,38 @@
+table decline_reasons
+	lineageTag: abd1ff06-c6b6-530f-81fb-b1e800e61a08
+
+	measure 'Main Reason Declines' = CALCULATE ( SUM ( decline_reasons[declines] ), decline_reasons[rank] = 1 )
+		formatString: #,0
+		lineageTag: ddd420ff-00c0-5a97-baee-134c3f300ce3
+
+	column reason
+		dataType: string
+		lineageTag: 16d8290c-d266-5755-8f55-db0d41b84735
+		summarizeBy: none
+		sourceColumn: reason
+
+	column rank
+		dataType: int64
+		formatString: #,0
+		lineageTag: 75498012-3ab3-5fd1-bdd0-25632bbaceea
+		summarizeBy: none
+		sourceColumn: rank
+
+	column declines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2b404b3b-19d5-546b-9547-5869d1846376
+		summarizeBy: sum
+		sourceColumn: declines
+
+	partition decline_reasons = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t3_decline_reasons_2015.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"reason", type text}, {"rank", Int64.Type}, {"declines", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

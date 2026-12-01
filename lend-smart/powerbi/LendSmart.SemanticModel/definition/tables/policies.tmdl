@@ -1,0 +1,71 @@
+table policies
+	lineageTag: 65f18412-ff14-56da-9361-b6c665015e28
+
+	column policy
+		dataType: string
+		lineageTag: cba29904-0750-5a60-afca-3aaf0eed560d
+		summarizeBy: none
+		sourceColumn: policy
+
+	column approval_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e72eeed1-ea1e-5af3-bcfa-a9d103826b29
+		summarizeBy: sum
+		sourceColumn: approval_rate
+
+	column loans
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2c81d04f-93c2-5f39-996d-5d2bf027927d
+		summarizeBy: sum
+		sourceColumn: loans
+
+	column default_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 377181c3-d4c3-5c29-a4ff-7eb9c05106fc
+		summarizeBy: sum
+		sourceColumn: default_rate
+
+	column funded_musd
+		dataType: double
+		lineageTag: f079512d-daa5-5809-a556-f124c7f9aaee
+		summarizeBy: sum
+		sourceColumn: funded_musd
+
+	column net_profit_musd
+		dataType: double
+		lineageTag: 7ae7ea79-5ff4-5306-8996-442676662846
+		summarizeBy: sum
+		sourceColumn: net_profit_musd
+
+	column net_return_pct
+		dataType: double
+		lineageTag: 65eabfb5-aa68-57da-8012-4f6430a5637e
+		summarizeBy: sum
+		sourceColumn: net_return_pct
+
+	column net_profit_per_loan
+		dataType: double
+		lineageTag: 6aa3d373-a226-5bfd-9d60-357f9f20c2b5
+		summarizeBy: sum
+		sourceColumn: net_profit_per_loan
+
+	column profit_vs_approve_all_musd
+		dataType: double
+		lineageTag: 259794b4-f1aa-5c40-8e12-b64b88534a65
+		summarizeBy: sum
+		sourceColumn: profit_vs_approve_all_musd
+
+	partition policies = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t8_policy_comparison_2015.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"policy", type text}, {"approval_rate", type number}, {"loans", Int64.Type}, {"default_rate", type number}, {"funded_musd", type number}, {"net_profit_musd", type number}, {"net_return_pct", type number}, {"net_profit_per_loan", type number}, {"profit_vs_approve_all_musd", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

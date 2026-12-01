@@ -1,0 +1,98 @@
+table portfolio
+	lineageTag: 5fbdbe66-c730-5a23-84ec-9e324cdf2efa
+
+	measure 'Total Loans' = SUM ( portfolio[loans] )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 728d452c-952d-591a-9e23-390837b5c24a
+
+	measure 'Total Funded ($bn)' = SUM ( portfolio[funded_usd] ) / 1000000000
+		formatString: $#,0.0
+		displayFolder: Portfolio
+		lineageTag: 37119430-7b94-5810-afdb-e3bf53d1c7a3
+
+	measure 'Default Rate (finished loans)' =
+			CALCULATE (
+			    DIVIDE ( SUM ( portfolio[defaults] ), SUM ( portfolio[finished_loans] ) ),
+			    portfolio[term_months] = 36,
+			    portfolio[vintage_year] <= 2015
+			)
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: ef4b572d-238a-5a86-8baa-06d85424f8b9
+
+	measure 'Avg Interest Rate' = DIVIDE ( SUMX ( portfolio, portfolio[avg_rate] * portfolio[loans] ), SUM ( portfolio[loans] ) ) / 100
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: b0349cb4-ba02-5206-9f11-e6e80beccf7a
+
+	column vintage_q
+		dataType: string
+		lineageTag: 0593f82c-0a24-5611-9985-6ee2c632dffc
+		summarizeBy: none
+		sourceColumn: vintage_q
+
+	column vintage_year
+		dataType: int64
+		formatString: #,0
+		lineageTag: 25033961-dacf-50ee-83f2-55f112dd439f
+		summarizeBy: none
+		sourceColumn: vintage_year
+
+	column grade
+		dataType: string
+		lineageTag: 4530e91a-4c63-58d6-8bc6-40d54f2e0db5
+		summarizeBy: none
+		sourceColumn: grade
+
+	column term_months
+		dataType: int64
+		formatString: #,0
+		lineageTag: 761b41d4-48a4-562b-9d93-a7736bcef72f
+		summarizeBy: none
+		sourceColumn: term_months
+
+	column loans
+		dataType: int64
+		formatString: #,0
+		lineageTag: cabf68b1-99fc-552f-8333-cafe575a9d73
+		summarizeBy: sum
+		sourceColumn: loans
+
+	column funded_usd
+		dataType: double
+		lineageTag: 0345597f-0746-500c-876a-904045a1e8d1
+		summarizeBy: sum
+		sourceColumn: funded_usd
+
+	column avg_rate
+		dataType: double
+		lineageTag: 4f7129d9-88bb-5056-8fef-81a49171b21b
+		summarizeBy: sum
+		sourceColumn: avg_rate
+
+	column finished_loans
+		dataType: int64
+		formatString: #,0
+		lineageTag: 92224452-f78a-5f45-b48c-005bd07d61db
+		summarizeBy: sum
+		sourceColumn: finished_loans
+
+	column defaults
+		dataType: int64
+		formatString: #,0
+		lineageTag: f304b159-2a30-51fe-95bc-cc54c8565300
+		summarizeBy: sum
+		sourceColumn: defaults
+
+	partition portfolio = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "t1_portfolio_by_quarter_grade.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"vintage_q", type text}, {"vintage_year", Int64.Type}, {"grade", type text}, {"term_months", Int64.Type}, {"loans", Int64.Type}, {"funded_usd", type number}, {"avg_rate", type number}, {"finished_loans", Int64.Type}, {"defaults", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -215,11 +215,11 @@
   const steps = [["Ingest", "2.26M loans + 27.6M rejections; leakage register"], ["Clean", "Outcome, profit, EAD & LGD per loan; finished loans only"],
     ["SQL", "14 DuckDB queries: vintages, funnel, crisis vs calm"], ["Scorecard", "WOE/IV, logistic regression, points, reason codes"],
     ["Validate", "Out-of-time, Gini/KS, calibration, PSI, leakage demo"], ["Strategy", "Recession-aware cutoff, policies, swap sets, loan limits"],
-    ["AI", "XGBoost + SHAP, LLM job titles, AI letters + guardrails"], ["Deliver", "Excel calculator, decision app + Gmail, Tableau, memo"]];
+    ["AI", "XGBoost + SHAP, LLM job titles, AI letters + guardrails"], ["Deliver", "Excel calculator, decision app + Gmail, Power BI, memo"]];
   $("#pipeline").innerHTML = steps.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("");
   const links = [["Code", `${LS.repo}/tree/main/lend-smart`], ["Credit policy memo", `${LS.blob}/docs/credit_policy_memo.md`],
     ["Excel scorecard", `${LS.blob}/outputs/Lend_Smart_Scorecard.xlsx`], ["SQL queries", `${LS.blob}/sql/queries.sql`],
-    ["Decision app", `${LS.blob}/app/streamlit_app.py`], ["Tableau guide", `${LS.blob}/docs/TABLEAU_GUIDE.md`],
+    ["Decision app", `${LS.blob}/app/streamlit_app.py`], ["Power BI report", `${LS.blob}/docs/POWERBI_GUIDE.md`],
     ["Interview prep", `${LS.blob}/docs/interview_prep.md`], ["Project 1: Automotive Sentiment & BI", "../"]];
   $("#links").innerHTML = links.map(([t, h]) => `<a href="${h}">${t} →</a>`).join("");
   $("#footer").innerHTML = `<span>Lend Smart, Survive the Storm · credit risk analytics</span><span><a href="${LS.repo}">GitHub</a> · Lending Club public data, 2007-2018</span>`;

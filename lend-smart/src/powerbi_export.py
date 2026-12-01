@@ -1,8 +1,8 @@
 """
-Stage 11: compact tables for the Tableau Public dashboard (tableau_data/*.csv).
+Stage 11: compact tables for the Power BI dashboard (powerbi_data/*.csv).
 
-The full loan file (2.26M rows) is too big for Tableau Public and GitHub, so each table is
-pre-aggregated for one view. See docs/TABLEAU_GUIDE.md for the build steps.
+The full loan file (2.26M rows) is too big for GitHub, so each table is pre-aggregated
+for one report view. The Power BI project in powerbi/ loads these files; see docs/POWERBI_GUIDE.md.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
-TD = ROOT / "tableau_data"
+TD = ROOT / "powerbi_data"
 COST = 0.05
 
 
@@ -70,7 +70,7 @@ def main():
     for src, dst in copies.items():
         shutil.copy(OUT / src, TD / dst)
     for f in sorted(TD.glob("*.csv")):
-        print(f"tableau_data/{f.name:<36} {sum(1 for _ in open(f)) - 1:>7,} rows  {f.stat().st_size / 1e3:>7,.0f} KB")
+        print(f"powerbi_data/{f.name:<36} {sum(1 for _ in open(f)) - 1:>7,} rows  {f.stat().st_size / 1e3:>7,.0f} KB")
 
 
 if __name__ == "__main__":

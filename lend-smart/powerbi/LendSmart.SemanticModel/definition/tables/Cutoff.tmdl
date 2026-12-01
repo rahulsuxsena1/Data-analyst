@@ -1,0 +1,18 @@
+table Cutoff
+	lineageTag: b6686500-443a-58c1-a5aa-2d0dee8aaf41
+
+	measure 'Cutoff Value' = SELECTEDVALUE ( Cutoff[Value], 570 )
+		formatString: 0
+		lineageTag: 7f85ccc0-882e-5d20-a71f-91636c83ddc2
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: cada595d-4954-5b09-9e7d-7da805c2e346
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition Cutoff = calculated
+		mode: import
+		source = GENERATESERIES ( 520, 650, 5 )
