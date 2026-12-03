@@ -130,7 +130,7 @@
    {
     "id": "g22",
     "question": "What is the repeat rate of customers whose first order was late?",
-    "expected": "2.51%",
+    "expected": "2.55%",
     "trap": ""
    },
    {

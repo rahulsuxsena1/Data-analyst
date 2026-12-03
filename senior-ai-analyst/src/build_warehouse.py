@@ -242,6 +242,11 @@ def main():
     log.add("fact_orders", f"{n:,} rows", "one row per order; joins items, payments, latest review, geography")
     log.add("Trap 3: measurable lateness", f"{q1('SELECT sum(is_delivered) FROM analytics.fact_orders'):,} orders",
             "delivered with a delivery date; other statuses keep NULL lateness")
+    ts_rate = q1("SELECT 100 * avg(CASE WHEN delivered_ts > estimated_ts THEN 1 ELSE 0 END) FROM analytics.fact_orders WHERE is_delivered = 1")
+    day_rate = q1("SELECT 100 * avg(is_late) FROM analytics.fact_orders WHERE is_delivered = 1")
+    log.add("Definition of late", f"{day_rate:.1f}% late",
+            f"delivered on a later calendar day than promised. Comparing timestamps would give {ts_rate:.1f}%, "
+            "because the promise is a date (midnight) and a parcel delivered that afternoon is not late")
     log.add("Flag impossible timestamps", f"{q1('SELECT sum(timestamps_inconsistent) FROM analytics.fact_orders'):,} orders",
             "carrier before purchase or delivery before carrier: excluded from stage timings")
     log.add("Orders without items", f"{q1('SELECT count(*) FROM analytics.fact_orders WHERE n_items = 0'):,} orders",

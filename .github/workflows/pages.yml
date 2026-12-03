@@ -6,7 +6,8 @@ on:
   push:
     branches: [main]
     paths: ["site/**", "outputs/**", "images/**", "lend-smart/site/**", "lend-smart/outputs/**",
-            "lend-smart/images/**", "lend-smart/powerbi_data/**", ".github/workflows/pages.yml"]
+            "lend-smart/images/**", "lend-smart/powerbi_data/**",
+            "senior-ai-analyst/site/**", "senior-ai-analyst/app/static/**", "senior-ai-analyst/eval/results.json", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -35,6 +36,9 @@ jobs:
           python lend-smart/site/build_site.py
           rm -rf site/lend-smart && mkdir -p site/lend-smart
           cp -r lend-smart/site/index.html lend-smart/site/app.js lend-smart/site/data.js lend-smart/site/styles.css lend-smart/site/images site/lend-smart/
+          python senior-ai-analyst/site/build_site.py
+          rm -rf site/senior-ai-analyst && mkdir -p site/senior-ai-analyst
+          cp senior-ai-analyst/site/{index.html,app.js,data.js,replays.js,render.js,answer.css,styles.css} site/senior-ai-analyst/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

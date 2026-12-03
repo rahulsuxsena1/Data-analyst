@@ -5,3 +5,4 @@ data/*.duckdb
 __pycache__/
 .pytest_cache/
 logs/
+powerbi_data/

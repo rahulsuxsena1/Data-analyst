@@ -276,7 +276,7 @@
     ["Code repository", repo], ["Insights report", `${blob}/docs/insights_report.md`], ["SQL queries", `${blob}/sql/queries.sql`],
     ["Error analysis", `${blob}/docs/error_analysis.md`], ["Validation", `${blob}/docs/pipeline_validation.md`],
     ["Power BI project", `${repo}/tree/${blob.split("/").pop()}/powerbi`], ["Cleaning log", `${blob}/docs/cleaning_log.md`],
-    ["Project 2: Lend Smart (credit risk)", "lend-smart/"],
+    ["Project 2: Lend Smart (credit risk)", "lend-smart/"], ["Project 3: Senior AI Analyst (agentic AI + MCP)", "senior-ai-analyst/"],
   ];
   $("#links").innerHTML = links.map(([t, h]) => `<a href="${h}">${t} →</a>`).join("");
   $("#footer").innerHTML = `<span>Automotive Customer Sentiment &amp; Business Intelligence${AV.author ? " · " + esc(AV.author) : ""}</span>

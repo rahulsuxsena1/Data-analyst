@@ -220,7 +220,7 @@
   const links = [["Code", `${LS.repo}/tree/main/lend-smart`], ["Credit policy memo", `${LS.blob}/docs/credit_policy_memo.md`],
     ["Excel scorecard", `${LS.blob}/outputs/Lend_Smart_Scorecard.xlsx`], ["SQL queries", `${LS.blob}/sql/queries.sql`],
     ["Decision app", `${LS.blob}/app/streamlit_app.py`], ["Power BI report", `${LS.blob}/docs/POWERBI_GUIDE.md`],
-    ["Interview prep", `${LS.blob}/docs/interview_prep.md`], ["Project 1: Automotive Sentiment & BI", "../"]];
+    ["Interview prep", `${LS.blob}/docs/interview_prep.md`], ["Project 1: Automotive Sentiment & BI", "../"], ["Project 3: Senior AI Analyst", "../senior-ai-analyst/"]];
   $("#links").innerHTML = links.map(([t, h]) => `<a href="${h}">${t} →</a>`).join("");
   $("#footer").innerHTML = `<span>Lend Smart, Survive the Storm · credit risk analytics</span><span><a href="${LS.repo}">GitHub</a> · Lending Club public data, 2007-2018</span>`;
 
