@@ -1,0 +1,6 @@
+# Raw Olist data is downloaded by scripts/download_data.py (126 MB, not stored in git)
+data/raw/
+data/*.duckdb
+.env
+__pycache__/
+.pytest_cache/
