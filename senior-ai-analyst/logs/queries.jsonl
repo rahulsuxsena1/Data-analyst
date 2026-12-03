@@ -1,0 +1,1 @@
+{"ts": "2026-12-03T11:11:03", "session": "smoke", "query_id": "q1", "kind": "metric", "sql": "SELECT purchase_month, avg(is_late) AS value, count(*) AS n\nFROM analytics.fact_orders\nWHERE is_delivered = 1 AND purchase_month >= '2018-01' AND purchase_month <= '2018-03'\nGROUP BY purchase_month\nORDER BY purchase_month", "rows": 3, "ms": 4.2}
