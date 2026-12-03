@@ -1,10 +1,14 @@
-# OrderPulse: an AI root-cause analyst for e-commerce *(in development)*
+# Senior AI Analyst *(in development)*
+
+**An agent that investigates e-commerce problems like a senior analyst: it asks *why*, queries the data through MCP, and answers with charts, tables and evidence.**
+
+*Agentic AI · MCP · SQL · LLM · FastAPI · Power BI*
 
 A manager asks a question in plain English; an AI agent queries the e-commerce warehouse through **MCP**, finds the root cause,
 and answers with KPI tiles, an explanation, interactive charts and tables, with the SQL behind every number.
 
 - **Data:** Olist, a Brazilian online marketplace: ~100,000 real orders, 2016-2018, 9 linked tables (Kaggle).
-- **Stack:** DuckDB warehouse · MCP server · Claude API agent · FastAPI backend · HTML/CSS/JS chat front end (Apache ECharts) · Power BI.
+- **Stack:** DuckDB warehouse · MCP server · OpenAI agent (Agents SDK) · FastAPI backend · HTML/CSS/JS chat front end (Apache ECharts) · Power BI.
 - **Status:** data downloaded and profiled; warehouse, analytics and agent in progress.
 
 First findings from the raw data:
