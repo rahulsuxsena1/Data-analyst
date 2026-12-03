@@ -8,7 +8,7 @@ so the guardrails live here once and are tested once (tests/test_core.py).
     Warehouse.make_chart       a chart built from a stored query result (the model picks the encoding, never the numbers)
 
 Every result gets an id (q1, q2 ... / c1, c2 ...). The answer cites them, and the traceability check
-(src/trace.py) verifies that every number in the final answer appears in one of them.
+(src/traceability.py) verifies that every number in the final answer appears in one of them.
 """
 from __future__ import annotations
 
@@ -332,6 +332,8 @@ FROM g GROUP BY grp"""
                              "value": res["summary"]["value_a"]}
             spec["end"] = {"label": res["period_b"][0] if res["period_b"][0] == res["period_b"][1] else "–".join(res["period_b"]),
                            "value": res["summary"]["value_b"]}
+        if chart_type == "scatter":
+            spec["labels"] = [_clean(r[0]) for r in rows]     # point labels (first column, e.g. the state)
         self.charts[cid] = spec
         return spec
 
